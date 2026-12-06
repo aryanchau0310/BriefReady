@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BriefReady | Client Brief Intelligence</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app-shell">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-mark">B</div>
+            <div>
+                <div class="brand-name">BriefReady</div>
+                <div class="brand-caption">CLIENT INTELLIGENCE</div>
+            </div>
+        </div>
+
+        <div class="workspace-label">WORKSPACE</div>
+
+        <nav class="navigation">
+            <button class="nav-item active" data-page="dashboard">
+                <span class="nav-icon">⌂</span> Dashboard
+            </button>
+            <button class="nav-item" data-page="analysis">
+                <span class="nav-icon">✳</span> New analysis
+            </button>
+            <button class="nav-item" data-page="results">
+                <span class="nav-icon">▤</span> Analysis results
+            </button>
+            <button class="nav-item" data-page="clarification">
+                <span class="nav-icon">☷</span> Clarifications
+            </button>
+            <button class="nav-item" data-page="brief">
+                <span class="nav-icon">▧</span> Project brief
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-help">
+                <div class="help-icon">?</div>
+                <div>
+                    <strong>Need a hand?</strong>
+                    <span>Understand your brief better.</span>
+                </div>
+            </div>
+
+            <div class="profile">
+                <div class="avatar">AC</div>
+                <div class="profile-info">
+                    <strong>Project Workspace</strong>
+                    <span>Free workspace</span>
+                </div>
+                <span class="profile-menu">•••</span>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-area">
+        <header class="topbar">
+            <div class="breadcrumb">
+                <span>Workspace</span>
+                <span class="breadcrumb-separator">/</span>
+                <strong id="breadcrumb-current">Dashboard</strong>
+            </div>
+
+            <div class="topbar-right">
+                <div class="system-status">
+                    <span class="status-dot"></span>
+                    Backend connected
+                </div>
+                <div class="top-avatar">AC</div>
+            </div>
+        </header>
+
+        <div class="content">
+
+            <!-- DASHBOARD -->
+            <section class="page active" id="page-dashboard">
+                <div class="welcome-row">
+                    <div>
+                        <div class="eyebrow">YOUR PROJECT WORKSPACE</div>
+                        <h1>Turn unclear briefs into <span class="gradient-text">clear decisions.</span></h1>
+                        <p class="page-description">
+                            Understand what your client actually asked for, identify missing details
+                            and build a reliable project brief.
+                        </p>
+                    </div>
+
+                    <button class="primary-button" data-go="analysis">
+                        <span>＋</span> New analysis
+                    </button>
+                </div>
+
+                <div class="hero-panel">
+                    <div class="hero-content">
+                        <div class="hero-pill">
+                            <span class="pulse-dot"></span>
+                            EVIDENCE-BASED INTELLIGENCE
+                        </div>
+
+                        <h2>Build with clarity.<br><span>Deliver with confidence.</span></h2>
+
+                        <p>
+                            Every requirement matters. BriefReady helps you separate confirmed
+                            expectations from assumptions before development begins.
+                        </p>
+
+                        <button class="hero-button" data-go="analysis">
+                            Analyse a client brief <span>→</span>
+                        </button>
+                    </div>
+
+                    <div class="hero-visual">
+                        <div class="visual-orbit orbit-one"></div>
+                        <div class="visual-orbit orbit-two"></div>
+
+                        <div class="visual-center">
+                            <div class="visual-center-icon">B</div>
+                            <span>BRIEF<br>INTELLIGENCE</span>
+                        </div>
+
+                        <div class="floating-card floating-card-top">
+                            <span class="mini-check">✓</span>
+                            <div>
+                                <strong>Evidence verified</strong>
+                                <small>Exact source quote</small>
+                            </div>
+                        </div>
+
+                        <div class="floating-card floating-card-bottom">
+                            <div class="mini-bars"><i></i><i></i><i></i><i></i></div>
+                            <div>
+                                <strong>Scope clarity</strong>
+                                <small>Decisions identified</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Workspace overview</h2>
+                        <p>Your current analysis at a glance.</p>
+                    </div>
+                    <span class="live-label"><span class="status-dot"></span> LIVE DATA</span>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Readiness score</span>
+                            <span class="stat-icon blue">◉</span>
+                        </div>
+                        <div class="stat-value" id="dashboard-readiness">—</div>
+                        <div class="stat-foot">Latest analysis</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Confirmed requirements</span>
+                            <span class="stat-icon green">✓</span>
+                        </div>
+                        <div class="stat-value" id="dashboard-confirmed">—</div>
+                        <div class="stat-foot">Evidence-supported</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Needs clarification</span>
+                            <span class="stat-icon amber">?</span>
+                        </div>
+                        <div class="stat-value" id="dashboard-unclear">—</div>
+                        <div class="stat-foot">Decisions to resolve</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Missing information</span>
+                            <span class="stat-icon red">!</span>
+                        </div>
+                        <div class="stat-value" id="dashboard-missing">—</div>
+                        <div class="stat-foot">Not yet provided</div>
+                    </div>
+                </div>
+
+                <div class="dashboard-bottom">
+                    <div class="panel recent-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Current project</h3>
+                                <p>Your latest client brief</p>
+                            </div>
+                            <span class="tag tag-blue" id="dashboard-project-status">NOT STARTED</span>
+                        </div>
+
+                        <div class="empty-state" id="dashboard-empty">
+                            <div class="empty-icon">▤</div>
+                            <strong>No analysis yet</strong>
+                            <p>Start by pasting a client's project request.</p>
+                            <button class="text-button" data-go="analysis">
+                                Start your first analysis →
+                            </button>
+                        </div>
+
+                        <div class="project-summary hidden" id="dashboard-project">
+                            <h4 id="dashboard-project-title">Client project</h4>
+                            <p id="dashboard-project-message"></p>
+                            <button class="text-button" data-go="results">View analysis →</button>
+                        </div>
+                    </div>
+
+                    <div class="panel steps-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>How it works</h3>
+                                <p>From client message to clarity</p>
+                            </div>
+                        </div>
+
+                        <div class="workflow-step">
+                            <span class="step-number">01</span>
+                            <div>
+                                <strong>Analyse the request</strong>
+                                <small>Extract evidence-backed requirements.</small>
+                            </div>
+                        </div>
+
+                        <div class="workflow-step">
+                            <span class="step-number">02</span>
+                            <div>
+                                <strong>Resolve uncertainties</strong>
+                                <small>Ask focused questions and capture replies.</small>
+                            </div>
+                        </div>
+
+                        <div class="workflow-step">
+                            <span class="step-number">03</span>
+                            <div>
+                                <strong>Build the project brief</strong>
+                                <small>Separate confirmed scope from assumptions.</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- NEW ANALYSIS -->
+            <section class="page" id="page-analysis">
+                <div class="page-heading">
+                    <div class="eyebrow">STEP 01 · UNDERSTAND THE REQUEST</div>
+                    <h1>Analyse a client brief</h1>
+                    <p>Start with the client's original words. BriefReady will identify requirements and unanswered decisions.</p>
+                </div>
+
+                <div class="analysis-layout">
+                    <div class="panel input-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Client's original message</h3>
+                                <p>Paste the project description exactly as received.</p>
+                            </div>
+                            <span class="tag tag-blue">SOURCE INPUT</span>
+                        </div>
+
+                        <label for="client-message">PROJECT DESCRIPTION</label>
+                        <textarea id="client-message" maxlength="15000" placeholder="Example: Build a bakery website where customers can view products, see prices and contact us. The website should work on mobile devices."></textarea>
+
+                        <div class="textarea-footer">
+                            <span>Use the client's actual words for accurate evidence extraction.</span>
+                            <span id="character-count">0 / 15000</span>
+                        </div>
+
+                        <div class="input-actions">
+                            <button class="secondary-button" id="load-example">Load example</button>
+                            <button class="primary-button" id="analyse-button">Analyse brief <span>→</span></button>
+                        </div>
+
+                        <div class="error-message hidden" id="analysis-error"></div>
+                    </div>
+
+                    <div class="panel guidance-panel">
+                        <div class="guidance-icon">✳</div>
+                        <h3>What happens next?</h3>
+                        <p>Your message is examined using evidence-based rules. The system does not automatically treat assumptions as client-approved requirements.</p>
+                        <div class="guidance-item"><span>✓</span> Exact requirement extraction</div>
+                        <div class="guidance-item"><span>✓</span> Missing decision detection</div>
+                        <div class="guidance-item"><span>✓</span> Contradiction identification</div>
+                        <div class="guidance-item"><span>✓</span> Project readiness assessment</div>
+                        <div class="notice-box">Your original message remains the source of truth.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- RESULTS -->
+            <section class="page" id="page-results">
+                <div class="page-heading">
+                    <div class="eyebrow">STEP 02 · EVIDENCE AND SCOPE</div>
+                    <h1>Analysis results</h1>
+                    <p>See what the client confirmed, what remains unclear and what is still missing.</p>
+                </div>
+
+                <div class="results-overview">
+                    <div class="panel readiness-panel">
+                        <div class="readiness-ring" id="readiness-ring">
+                            <div>
+                                <strong id="result-readiness">0%</strong>
+                                <span>READY</span>
+                            </div>
+                        </div>
+
+                        <div class="readiness-copy">
+                            <span class="eyebrow">PROJECT READINESS</span>
+                            <h2 id="readiness-title">Awaiting analysis</h2>
+                            <p id="readiness-description">Analyse a client message to calculate project readiness.</p>
+                        </div>
+                    </div>
+
+                    <div class="result-stat-card">
+                        <span class="result-stat-icon green">✓</span>
+                        <span class="result-stat-label">Confirmed</span>
+                        <strong id="result-confirmed">0</strong>
+                    </div>
+
+                    <div class="result-stat-card">
+                        <span class="result-stat-icon amber">?</span>
+                        <span class="result-stat-label">Unclear</span>
+                        <strong id="result-unclear">0</strong>
+                    </div>
+
+                    <div class="result-stat-card">
+                        <span class="result-stat-icon red">!</span>
+                        <span class="result-stat-label">Missing</span>
+                        <strong id="result-missing">0</strong>
+                    </div>
+                </div>
+
+                <div class="panel results-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Requirement evidence</h3>
+                            <p>Every confirmed item is linked to its source.</p>
+                        </div>
+                        <span class="tag tag-green">SOURCE-BASED</span>
+                    </div>
+
+                    <div id="requirements-list" class="requirements-list">
+                        <div class="empty-state">
+                            <strong>No results available</strong>
+                            <p>Run an analysis first.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel contradiction-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Contradiction detection</h3>
+                            <p>Conflicting statements found in the brief.</p>
+                        </div>
+                    </div>
+                    <div id="contradictions-list" class="empty-inline">No analysis available yet.</div>
+                </div>
+
+                <div class="results-actions">
+                    <button class="secondary-button" data-go="analysis">New analysis</button>
+                    <button class="primary-button" data-go="clarification">Resolve clarifications →</button>
+                </div>
+            </section>
+
+            <!-- CLARIFICATION -->
+            <section class="page" id="page-clarification">
+                <div class="page-heading">
+                    <div class="eyebrow">STEP 03 · CLIENT DECISIONS</div>
+                    <h1>Clarification centre</h1>
+                    <p>Capture client decisions without turning vague responses into confirmed requirements.</p>
+                </div>
+
+                <div class="clarification-banner">
+                    <div class="clarification-banner-icon">☷</div>
+                    <div>
+                        <strong>Close the information gaps</strong>
+                        <p>Choose the client's answers below. Questions that still need details will remain unresolved.</p>
+                    </div>
+                </div>
+
+                <div id="questions-container" class="questions-container">
+                    <div class="panel empty-state">
+                        <strong>No clarification questions yet</strong>
+                        <p>Analyse a client brief first.</p>
+                    </div>
+                </div>
+
+                <div class="clarification-footer">
+                    <div>
+                        <strong id="question-count">0 questions</strong>
+                        <span>Answers are matched to their original categories.</span>
+                    </div>
+                    <button class="primary-button" id="merge-button">Submit client replies →</button>
+                </div>
+
+                <div class="error-message hidden" id="merge-error"></div>
+                <div class="success-message hidden" id="merge-success"></div>
+            </section>
+
+            <!-- FINAL BRIEF -->
+            <section class="page" id="page-brief">
+                <div class="page-heading">
+                    <div class="eyebrow">STEP 04 · PROJECT DEFINITION</div>
+                    <h1>Project brief</h1>
+                    <p>Review the scope supported by the client's statements and compare it with possible assumptions.</p>
+                </div>
+
+                <div class="brief-toolbar">
+                    <div>
+                        <span class="tag tag-blue">GENERATED PROJECT BRIEF</span>
+                        <span class="brief-subtitle">Evidence-led scope overview</span>
+                    </div>
+                    <button class="secondary-button" id="print-brief">Print / Save PDF</button>
+                </div>
+
+                <div class="panel brief-document" id="brief-document">
+                    <div class="document-brand">
+                        <div class="brand-mark">B</div>
+                        <span>BRIEFREADY</span>
+                    </div>
+
+                    <div class="eyebrow">CLIENT PROJECT DOCUMENT</div>
+                    <h2 id="brief-title">Client Project Brief</h2>
+                    <p class="brief-overview" id="brief-overview">Your generated project brief will appear here after analysis.</p>
+
+                    <div class="document-divider"></div>
+
+                    <h3>Confirmed deliverables</h3>
+                    <ul id="deliverables-list"><li>Awaiting analysis</li></ul>
+
+                    <div class="document-divider"></div>
+
+                    <h3>Original client request</h3>
+                    <blockquote id="brief-original">No client message available.</blockquote>
+
+                    <div class="document-divider"></div>
+
+                    <h3>Expectation gap</h3>
+                    <p class="muted-text">The following comparison illustrates how different interpretations can expand project scope. Expanded items are not approved requirements.</p>
+
+                    <div class="scope-comparison">
+                        <div class="scope-column">
+                            <span class="scope-label">BUILDER A</span>
+                            <h4>Minimum interpretation</h4>
+                            <ul id="minimum-scope"><li>Awaiting analysis</li></ul>
+                        </div>
+
+                        <div class="scope-column expanded-scope">
+                            <span class="scope-label">BUILDER B</span>
+                            <h4>Expanded interpretation</h4>
+                            <ul id="expanded-scope"><li>Awaiting analysis</li></ul>
+                        </div>
+                    </div>
+
+                    <div class="scope-warning">
+                        Illustrative comparison only. Additional features must be approved by the client before they become part of the project scope.
+                    </div>
+                </div>
+
+                <div class="panel validation-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Brief validation</h3>
+                            <p>Check whether your draft includes claims unsupported by the original client message.</p>
+                        </div>
+                    </div>
+
+                    <label for="brief-validation-input">PASTE YOUR PROJECT BRIEF</label>
+                    <textarea id="brief-validation-input" placeholder="Paste the project brief you want to validate..."></textarea>
+
+                    <div class="input-actions">
+                        <span class="muted-text">Validation compares your draft with the original request.</span>
+                        <button class="primary-button" id="validate-button">Validate brief →</button>
+                    </div>
+
+                    <div id="validation-result" class="validation-result hidden"></div>
+                    <div id="validation-error" class="error-message hidden"></div>
+                </div>
+            </section>
+
+        </div>
+
+        <footer class="app-footer">
+            <span>BriefReady <span class="footer-dot">•</span> Client Brief Intelligence</span>
+            <span>Built for clarity, backed by evidence.</span>
+        </footer>
+    </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/app.js" defer></script>
+</body>
+</html>
