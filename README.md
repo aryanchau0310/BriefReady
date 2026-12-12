@@ -102,27 +102,7 @@ It identifies possible downstream effects of a proposed requirement change, incl
 
 All impact findings are presented as possible impacts, not confirmed client requirements. They are not automatically added to the approved brief.
 
-### G. Final Project Report (PDF)
 
-Generates a consolidated project report from the application workflow.
-
-The report is designed to cover:
-
-1. Executive summary.
-2. Original client brief.
-3. Requirement analysis.
-4. Client clarifications and responses.
-5. Evidence-based approved scope.
-6. Approved scope versions.
-7. Scope drift analysis.
-8. Project impact analysis.
-9. Final project brief.
-10. Validation and readiness information.
-11. Conclusion and recommendations.
-
-The report can be saved as a PDF through the browser's print interface.
-
----
 
 ## 4. Application Workflow
 
