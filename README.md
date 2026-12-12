@@ -132,9 +132,6 @@ Scope Drift Radar
           |
           v
 Project Impact Analyzer
-          |
-          v
-Final Consolidated PDF Report
 ```
 
 ## 5. Technology Stack
