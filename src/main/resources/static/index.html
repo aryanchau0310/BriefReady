@@ -42,6 +42,17 @@
             <button class="nav-item" data-page="brief">
                 <span class="nav-icon">▧</span> Project brief
             </button>
+            <button class="nav-item" data-page="approved-scope">
+    <span class="nav-icon">✓</span> Approved scope
+</button>
+
+<button class="nav-item" data-page="scope-drift">
+    <span class="nav-icon">↔</span> Scope Drift Radar
+</button>
+
+<button class="nav-item" data-page="project-impact">
+    <span class="nav-icon">⌁</span> Project Impact
+</button>
         </nav>
 
         <div class="sidebar-bottom">
@@ -398,6 +409,21 @@
                         <p>Analyse a client brief first.</p>
                     </div>
                 </div>
+                
+                
+<div class="client-reply-evidence">
+    <label for="client-reply-source">CLIENT'S EXACT REPLY (OPTIONAL)</label>
+    <textarea
+        id="client-reply-source"
+        rows="3"
+        maxlength="10000"
+        placeholder="Paste the client's actual reply here, exactly as received..."
+    ></textarea>
+    <p class="muted-text">
+        This preserves the client's original wording as evidence for later scope approvals.
+    </p>
+</div>
+                
 
                 <div class="clarification-footer">
                     <div>
@@ -491,7 +517,374 @@
                     <div id="validation-error" class="error-message hidden"></div>
                 </div>
             </section>
+            
+            <!-- APPROVED SCOPE AND VERSION HISTORY -->
+            <section class="page" id="page-approved-scope">
+                <div class="page-heading">
+                    <div class="eyebrow">STEP 05 · SCOPE CONTROL</div>
+                    <h1>Approved scope</h1>
+                    <p>Review requirements, record client decisions and create evidence-backed scope versions.</p>
+                </div>
 
+                <div class="approved-intro panel">
+                    <div>
+                        <span class="tag tag-blue">EVIDENCE-BASED BASELINE</span>
+                        <h3>Make every scope decision traceable.</h3>
+                        <p>Only requirements you explicitly approve become part of a saved scope version. Each approval must include an exact quotation from the client's message or recorded reply.</p>
+                    </div>
+                </div>
+
+                <div class="approved-stats">
+                    <div class="stat-card">
+                        <span>Requirements</span>
+                        <strong id="scope-total">0</strong>
+                    </div>
+                    <div class="stat-card">
+                        <span>Approved</span>
+                        <strong id="scope-approved">0</strong>
+                    </div>
+                    <div class="stat-card">
+                        <span>Rejected</span>
+                        <strong id="scope-rejected">0</strong>
+                    </div>
+                    <div class="stat-card">
+                        <span>Needs clarification</span>
+                        <strong id="scope-clarification">0</strong>
+                    </div>
+                </div>
+
+                <div class="panel approved-requirements-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Requirement decisions</h3>
+                            <p>Choose a decision for each extracted requirement.</p>
+                        </div>
+                        <button class="secondary-button" id="refresh-scope">Refresh requirements</button>
+                    </div>
+
+                    <div id="approved-requirements-list">
+                        <div class="empty-state">
+                            <strong>No requirements available</strong>
+                            <p>Analyse a client message first, then return here to review its requirements.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel create-version-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Create approved scope version</h3>
+                            <p>Save a numbered snapshot of all currently approved requirements.</p>
+                        </div>
+                    </div>
+
+                    <div class="version-summary" id="version-summary">
+                        No approved requirements yet.
+                    </div>
+
+                    <label for="version-note">VERSION NOTE (OPTIONAL)</label>
+                    <textarea id="version-note" rows="2" maxlength="500"
+                        placeholder="Example: Initial scope approved by the client."></textarea>
+
+                    <div class="input-actions">
+                        <span class="muted-text">A version is a working record, not a legal contract.</span>
+                        <button class="primary-button" id="create-scope-version">
+                            Create scope version →
+                        </button>
+                    </div>
+
+                    <div class="error-message hidden" id="scope-error"></div>
+                </div>
+
+                <div class="panel version-history-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Version history</h3>
+                            <p>Review, download, print or restore a previous scope snapshot.</p>
+                        </div>
+                        <div class="button-row">
+                            <button class="secondary-button" id="export-scope-backup">Export backup</button>
+                            <button class="secondary-button" id="import-scope-backup">Import backup</button>
+                            <input type="file" id="scope-backup-file" accept=".json,application/json" hidden>
+                        </div>
+                    </div>
+
+                    <div id="scope-version-list">
+                        <div class="empty-state">
+                            <strong>No versions created</strong>
+                            <p>Your saved scope versions will appear here.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel version-preview-panel hidden" id="scope-version-preview">
+                    <div class="panel-heading">
+                        <div>
+                            <h3 id="scope-preview-title">Scope version</h3>
+                            <p id="scope-preview-date"></p>
+                        </div>
+                        <button class="secondary-button" id="close-scope-preview">Close preview</button>
+                    </div>
+                    <div id="scope-preview-content"></div>
+                    <div class="button-row">
+                        <button class="secondary-button" id="print-scope-version">Print version</button>
+                        <button class="primary-button" id="download-scope-version">Download version</button>
+                    </div>
+                </div>
+
+                <div class="scope-disclaimer">
+                    <strong>Important:</strong> BriefReady stores scope history in this browser only.
+                    Export a JSON backup to transfer it to another browser or device. An approved
+                    scope version is an evidence-backed working record and is not a legal contract.
+                </div>
+            </section>
+            <!-- SCOPE DRIFT RADAR -->
+<section class="page" id="page-scope-drift">
+
+    <div class="page-header">
+        <div>
+            <h1>Scope Drift Radar</h1>
+            <p>Compare new client messages against your approved project baseline.</p>
+        </div>
+    </div>
+
+    <div class="drift-intro">
+        <div class="drift-intro-icon">↔</div>
+        <div>
+            <h3>Protect the approved project scope</h3>
+            <p>
+                Detect possible additions, removals, modifications and conflicts.
+                Your approved baseline will never change automatically.
+            </p>
+        </div>
+    </div>
+
+    <div class="drift-baseline-panel">
+        <div>
+            <h3>Approved baseline</h3>
+            <p id="drift-baseline-name">No approved version selected</p>
+            <span id="drift-baseline-count">0 approved requirements</span>
+        </div>
+        <button type="button" id="drift-refresh-baseline">
+            Refresh baseline
+        </button>
+    </div>
+
+    <div class="drift-input-panel">
+        <label for="drift-client-message">
+            NEW CLIENT MESSAGE
+        </label>
+        <p>
+            Paste the latest client message or follow-up conversation below.
+        </p>
+
+        <textarea
+            id="drift-client-message"
+            rows="7"
+            placeholder="Example: We no longer need WhatsApp contact. Please add an online payment option instead."
+        ></textarea>
+
+        <div class="drift-input-footer">
+            <span id="drift-input-count">0 characters</span>
+            <button type="button" id="run-drift-analysis">
+                Compare with approved scope
+            </button>
+        </div>
+
+        <p id="drift-error" class="drift-error"></p>
+    </div>
+
+    <div class="drift-results-panel" id="drift-results-panel" hidden>
+
+        <div class="drift-results-header">
+            <div>
+                <h3>Scope comparison results</h3>
+                <p>Review every possible change before updating your project.</p>
+            </div>
+            <span id="drift-result-count">0 changes</span>
+        </div>
+
+        <div class="drift-summary-grid">
+            <div class="drift-summary-card">
+                <span>Added</span>
+                <strong id="drift-added-count">0</strong>
+            </div>
+            <div class="drift-summary-card">
+                <span>Changed</span>
+                <strong id="drift-changed-count">0</strong>
+            </div>
+            <div class="drift-summary-card">
+                <span>Removed</span>
+                <strong id="drift-removed-count">0</strong>
+            </div>
+            <div class="drift-summary-card">
+                <span>Conflicting</span>
+                <strong id="drift-conflict-count">0</strong>
+            </div>
+        </div>
+
+        <div id="drift-results-list"></div>
+
+        <div class="drift-disclaimer">
+            <strong>Important:</strong>
+            These are rule-based possible scope changes, not confirmed client
+            decisions. Review the original quotation and decide what to do.
+            Accepting or rejecting a finding here does not modify the approved
+            baseline.
+        </div>
+    </div>
+
+    <div class="drift-empty-state" id="drift-empty-state">
+        <div class="drift-empty-icon">⌕</div>
+        <h3>Ready to detect scope changes</h3>
+        <p>
+            Select a saved approved version, paste a new client message,
+            and run your first comparison.
+        </p>
+    </div>
+
+    <div class="drift-history-panel">
+        <h3>Comparison history</h3>
+        <p>Previous comparisons saved in this browser.</p>
+        <div id="drift-history-list">
+            <p>No comparisons yet.</p>
+        </div>
+    </div>
+
+</section>
+
+<!-- PROJECT IMPACT ANALYZER -->
+<section class="page" id="page-project-impact">
+
+    <div class="page-header">
+        <div>
+            <h1>Project Impact Analyzer</h1>
+            <p>Discover what a requirement change could affect across your project.</p>
+        </div>
+    </div>
+
+    <div class="impact-intro">
+        <div class="impact-intro-icon">⌁</div>
+        <div>
+            <h3>Understand the ripple effect of scope changes</h3>
+            <p>
+                Explore possible affected pages, features, deliverables and
+                unresolved decisions using a documented dependency map.
+            </p>
+        </div>
+    </div>
+
+    <div class="impact-baseline-panel">
+        <div>
+            <h3>Reference baseline</h3>
+            <p id="impact-baseline-name">No saved baseline selected</p>
+        </div>
+        <button type="button" id="impact-refresh-baseline">
+            Refresh baseline
+        </button>
+    </div>
+
+    <div class="impact-input-panel">
+        <label for="impact-change-input">REQUIREMENT OR SCOPE CHANGE</label>
+        <p>
+            Enter the new requirement or select a change from Scope Drift Radar.
+        </p>
+
+        <textarea
+            id="impact-change-input"
+            rows="5"
+            placeholder="Example: Add online payment to the bakery website."
+        ></textarea>
+
+        <div class="impact-input-footer">
+            <span id="impact-input-count">0 characters</span>
+            <button type="button" id="run-impact-analysis">
+                Analyze project impact
+            </button>
+        </div>
+
+        <p id="impact-error" class="impact-error"></p>
+    </div>
+
+    <div class="impact-results-panel" id="impact-results-panel" hidden>
+
+        <div class="impact-results-header">
+            <div>
+                <h3>Possible project impact</h3>
+                <p>Generated from documented dependency rules.</p>
+            </div>
+            <span id="impact-rule-count">0 rules matched</span>
+        </div>
+
+        <div class="impact-notice">
+            These are possible technical and scope implications.
+            They are not client-confirmed requirements.
+        </div>
+
+        <div class="impact-section">
+            <h3>Possible affected pages and features</h3>
+            <div id="impact-affected-list"></div>
+        </div>
+
+        <div class="impact-section">
+            <h3>Possible affected deliverables</h3>
+            <div id="impact-deliverables-list"></div>
+        </div>
+
+        <div class="impact-section">
+            <h3>Unresolved decisions</h3>
+            <div id="impact-decisions-list"></div>
+        </div>
+
+        <div class="impact-section">
+            <h3>Possible scope expansion</h3>
+            <div id="impact-expansion-list"></div>
+        </div>
+
+        <div class="impact-section">
+            <h3>Dependency rules used</h3>
+            <div id="impact-rules-list"></div>
+        </div>
+
+        <div class="impact-disclaimer">
+            <strong>Important:</strong>
+            Impact suggestions are derived from a predefined dependency map.
+            They do not establish client approval, change the approved baseline,
+            or automatically add requirements to the project brief.
+        </div>
+    </div>
+
+    <div class="impact-empty-state" id="impact-empty-state">
+        <div class="impact-empty-icon">⌁</div>
+        <h3>Ready to analyze project impact</h3>
+        <p>
+            Enter a requirement change to discover its possible
+            technical and scope dependencies.
+        </p>
+    </div>
+
+<!-- FINAL PROJECT REPORT -->
+<div class="impact-report-panel" hidden>
+    <div class="impact-report-content">
+        <span class="impact-report-label">FINAL DELIVERABLE</span>
+        <h2>Your project analysis is complete</h2>
+        <p>
+            Generate a consolidated report containing requirement
+            analysis, client clarifications, approved scope,
+            scope versions, scope drift and project impact findings.
+        </p>
+    </div>
+
+    <button type="button"
+            id="generate-final-report"
+            class="btn btn-primary">
+        Download Final Project Report (PDF)
+    </button>
+
+    <p id="final-report-message" aria-live="polite"></p>
+</div>
+
+</section>
         </div>
 
         <footer class="app-footer">
